@@ -1,0 +1,311 @@
+{
+  "name": "zovo-gguf-inspector",
+  "displayName": "GGUF Model Header Inspector",
+  "description": "Inspect GGUF local LLM model headers in VS Code: metadata, quantization mix, tensor shapes and VRAM estimates from a bounded slice, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/gguf-inspector-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/gguf-inspector-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/gguf-inspector-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "gguf",
+    "llama",
+    "llm",
+    "quantization",
+    "vram",
+    "ggml",
+    "ollama",
+    "model"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-gguf.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-gguf.viewer",
+        "displayName": "GGUF Model Header Inspector",
+        "selector": [
+          {
+            "filenamePattern": "*.gguf"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoGguf.openWith",
+        "title": "Open in GGUF Model Header Inspector",
+        "category": "GGUF Model Header Inspector",
+        "icon": "$(symbol-misc)"
+      },
+      {
+        "command": "zovoGguf.openSample",
+        "title": "Open the Sample GGUF Model",
+        "category": "GGUF Model Header Inspector"
+      },
+      {
+        "command": "zovoGguf.openWalkthrough",
+        "title": "Get Started",
+        "category": "GGUF Model Header Inspector"
+      },
+      {
+        "command": "zovoGguf.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "GGUF Model Header Inspector"
+      },
+      {
+        "command": "zovoGguf.supportDeveloper",
+        "title": "Support the developer",
+        "category": "GGUF Model Header Inspector"
+      },
+      {
+        "command": "zovoGguf.auditModel",
+        "title": "Audit GGUF VRAM, quantization and license (Pro, 1 free try)",
+        "category": "GGUF Model Header Inspector"
+      },
+      {
+        "command": "zovoGguf.diffModels",
+        "title": "Compare two GGUF model files (Pro, 1 free try)",
+        "category": "GGUF Model Header Inspector"
+      },
+      {
+        "command": "zovoGguf.exportModelCard",
+        "title": "Export GGUF model card and tensor CSV (Pro, 1 free try)",
+        "category": "GGUF Model Header Inspector"
+      },
+      {
+        "command": "zovoGguf.zovoPro.auditModel",
+        "title": "Zovo Pro: Audit GGUF VRAM, quantization and license"
+      },
+      {
+        "command": "zovoGguf.zovoPro.diffModels",
+        "title": "Zovo Pro: Compare two GGUF model files"
+      },
+      {
+        "command": "zovoGguf.zovoPro.exportModelCard",
+        "title": "Zovo Pro: Export GGUF model card and tensor CSV"
+      },
+      {
+        "command": "zovoGguf.zovoTitle.auditModel",
+        "title": "Zovo Pro: Audit GGUF VRAM, quantization and license"
+      },
+      {
+        "command": "zovoGguf.zovoTitle.diffModels",
+        "title": "Zovo Pro: Compare two GGUF model files"
+      },
+      {
+        "command": "zovoGguf.zovoTitle.exportModelCard",
+        "title": "Zovo Pro: Export GGUF model card and tensor CSV"
+      },
+      {
+        "command": "zovoGguf.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGguf.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGguf.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGguf.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGguf.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGguf.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGguf.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoGguf.zovoTitle.auditModel",
+          "when": "activeCustomEditorId == 'zovo-gguf.viewer' && config.zovoGguf.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGguf.zovoTitle.diffModels",
+          "when": "activeCustomEditorId == 'zovo-gguf.viewer' && config.zovoGguf.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGguf.zovoTitle.exportModelCard",
+          "when": "activeCustomEditorId == 'zovo-gguf.viewer' && config.zovoGguf.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoGguf.openWith",
+          "when": "resourceExtname == .gguf && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoGguf.zovoPro.auditModel",
+          "when": "resourceExtname == .gguf && !explorerResourceIsFolder && config.zovoGguf.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGguf.zovoPro.diffModels",
+          "when": "resourceExtname == .gguf && !explorerResourceIsFolder && config.zovoGguf.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGguf.zovoPro.exportModelCard",
+          "when": "resourceExtname == .gguf && !explorerResourceIsFolder && config.zovoGguf.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoGguf.auditModel",
+          "when": "config.zovoGguf.showProTools"
+        },
+        {
+          "command": "zovoGguf.diffModels",
+          "when": "config.zovoGguf.showProTools"
+        },
+        {
+          "command": "zovoGguf.exportModelCard",
+          "when": "config.zovoGguf.showProTools"
+        },
+        {
+          "command": "zovoGguf.zovoPro.auditModel",
+          "when": "false"
+        },
+        {
+          "command": "zovoGguf.zovoPro.diffModels",
+          "when": "false"
+        },
+        {
+          "command": "zovoGguf.zovoPro.exportModelCard",
+          "when": "false"
+        },
+        {
+          "command": "zovoGguf.zovoTitle.auditModel",
+          "when": "false"
+        },
+        {
+          "command": "zovoGguf.zovoTitle.diffModels",
+          "when": "false"
+        },
+        {
+          "command": "zovoGguf.zovoTitle.exportModelCard",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GGUF Model Header Inspector",
+      "properties": {
+        "zovoGguf.maxHeaderMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Maximum header slice in MB read from the start of a GGUF file. Multi-GB weights are never loaded into RAM."
+        },
+        "zovoGguf.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Tensors shown on one page of the tensor table."
+        },
+        "zovoGguf.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (VRAM audit, model diff and model card export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoGguf.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 GGUF files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoGguf.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.ggufinsp.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoGguf.start",
+        "title": "Get started with GGUF Model Header Inspector",
+        "description": "Inspect GGUF v2 and v3 local LLM model headers in VS Code: metadata, quantization breakdown, tensor shapes and VRAM estimates, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a GGUF model file",
+            "description": "Click any *.gguf file in the Explorer, or run Open in GGUF Model Header Inspector. Only the header slice is read.\n[Open the sample GGUF model](command:zovoGguf.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A GGUF model open in the inspector showing architecture metadata, quantization breakdown, tensor table and VRAM estimate."
+            },
+            "completionEvents": [
+              "onCommand:zovoGguf.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
